@@ -11,7 +11,7 @@ ARG BUILD_ARCH
 ARG BUILD_VERSION
 ARG OPENOBSERVE_VERSION
 
-COPY --from=openobserve /openobserve-enterprise /usr/local/bin/openobserve
+COPY --from=openobserve /openobserve /usr/local/bin/openobserve
 
 # Fail the build if a shared library of the binary is missing in the base image
 RUN if ldd /usr/local/bin/openobserve | grep -q "not found"; then \
@@ -46,3 +46,4 @@ LABEL \
     org.opencontainers.image.source="https://github.com/DIAZGZA/Ha-Addon-openobserve-enterprise" \
     org.opencontainers.image.version="${BUILD_VERSION}" \
     org.openobserve.version="${OPENOBSERVE_VERSION}"
+
